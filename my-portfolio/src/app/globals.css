@@ -63,6 +63,17 @@ body {
   transition: background-color 0.2s ease, color 0.2s ease;
 }
 
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.theme-switching,
+html.theme-switching * {
+  transition: none !important;
+}
+
 body > main {
   flex: 1;
 }
