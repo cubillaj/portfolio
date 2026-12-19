@@ -15,7 +15,6 @@ const publicSector = projects.filter((project) => project.categories.includes("P
 const payments = projects.filter((project) => project.categories.includes("Payments")).length;
 
 const proof = [
-  { value: String(projects.length), label: "systems shipped" },
   { value: String(publicSector), label: "public-sector & civic builds" },
   { value: String(payments), label: "Stripe & PayMongo integrations" },
   { value: "7", label: "university campuses on one hiring platform" },
