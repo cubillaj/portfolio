@@ -199,7 +199,25 @@
 }
 
 :global(.dark) .iconSun {
-  display: inline;
+  display: inline-block;
+}
+
+:global(html:not(.dark)) .iconMoon {
+  display: inline-block;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .iconMoon,
+  .iconSun {
+    animation: iconSpin 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+}
+
+@keyframes iconSpin {
+  from {
+    opacity: 0;
+    transform: rotate(-120deg) scale(0.4);
+  }
 }
 
 .menuButton {

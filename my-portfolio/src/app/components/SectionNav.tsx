@@ -114,7 +114,10 @@ export default function SectionNav() {
             <span>Search</span>
             <kbd>Ctrl K</kbd>
           </button>
-          <button type="button" className={styles.iconButton} onClick={toggleTheme} aria-label="Toggle color theme">
+          <button type="button" className={styles.iconButton} onClick={(event) => {
+              const rect = event.currentTarget.getBoundingClientRect();
+              toggleTheme({ x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 });
+            }} aria-label="Toggle color theme">
             <span aria-hidden="true" className={styles.iconMoon}>☾</span>
             <span aria-hidden="true" className={styles.iconSun}>☀</span>
           </button>
