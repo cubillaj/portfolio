@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useEffectEvent, useRef, useState } from "react";
 import Link from "next/link";
 import ChatMarkdown from "./ChatMarkdown";
 import type {
@@ -9,6 +9,7 @@ import type {
 } from "@/src/server/modules/chat/chat.types";
 import styles from "./PortfolioChat.module.css";
 import { CHAT_LIMITS } from "@/src/lib/chat-limits";
+import { ASK_EVENT, type AskDetail } from "@/src/lib/portfolio-events";
 
 const prompts = [
   "Which project should I explore?",
@@ -56,6 +57,17 @@ export default function PortfolioChat() {
   useEffect(() => {
     if (scroll.current) scroll.current.scrollTop = scroll.current.scrollHeight;
   }, [messages, busy, error, open]);
+
+  const onAsk = useEffectEvent((prompt?: string) => {
+    setOpen(true);
+    if (prompt) void send(prompt);
+  });
+  useEffect(() => {
+    const listener = (event: Event) =>
+      onAsk((event as CustomEvent<AskDetail>).detail?.prompt);
+    window.addEventListener(ASK_EVENT, listener);
+    return () => window.removeEventListener(ASK_EVENT, listener);
+  }, []);
 
   function close() {
     setOpen(false);

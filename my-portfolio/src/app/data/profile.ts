@@ -6,9 +6,11 @@ export const stack = [
 ];
 
 export const skillGroups = [
-  { label: "Most used", items: ["TypeScript", "JavaScript", "React", "Node.js", "Express.js", "PostgreSQL", "REST APIs"] },
-  { label: "Experienced", items: ["Next.js", "MongoDB", "Redis", "Socket.IO", "JWT & Session Auth", "Prisma ORM", "Drizzle ORM", "Zod"] },
-  { label: "Familiar", items: ["Python", "Django REST Framework", "Tailwind CSS", "AWS S3", "GitHub Actions", "BullMQ", "Docker"] },
+  { label: "Languages", items: ["TypeScript", "JavaScript", "Python"] },
+  { label: "Frontend", items: ["React", "Next.js", "Tailwind CSS"] },
+  { label: "Backend", items: ["Node.js", "Express.js", "Django REST Framework", "REST APIs", "Socket.IO", "JWT & Session Auth", "Zod"] },
+  { label: "Data", items: ["PostgreSQL", "MongoDB", "Redis", "Prisma ORM", "Drizzle ORM", "BullMQ"] },
+  { label: "Payments & infra", items: ["Stripe", "PayMongo", "AWS S3", "Docker", "GitHub Actions"] },
 ];
 
 export const experience = [
