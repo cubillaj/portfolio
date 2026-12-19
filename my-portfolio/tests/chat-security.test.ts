@@ -503,14 +503,12 @@ test("project Markdown and bare paths render a link named after the project", ()
     );
     assert.match(
       html,
-      /href="\/projects\?project=police-incident-reporting"[^>]*>Police Incident Reporting and Documentation<\/a>/,
+      /href="\/projects\/police-incident-reporting"[^>]*>Police Incident Reporting and Documentation<\/a>/,
     );
     assert.equal((html.match(/<a\b/g) ?? []).length, 1);
     assert.doesNotMatch(html, /\[|\]\(/);
     const href = html.match(/href="([^"]+)"/)![1];
-    const slug = new URL(href, "https://portfolio.example").searchParams.get(
-      "project",
-    );
+    const slug = href.split("/").pop();
     assert.equal(
       projects.find((project) => project.slug === slug)?.title,
       "Police Incident Reporting and Documentation",
@@ -528,7 +526,7 @@ test("chat links preserve query strings and fragments without rewriting code or 
   );
   assert.match(
     html,
-    /href="\/projects\?project=police-incident-reporting#project-showcase"/,
+    /href="\/projects\/police-incident-reporting#project-showcase"/,
   );
   assert.match(html, /<code>\/projects\?project=singil<\/code>/);
   assert.match(html, /href="https:\/\/example.com\/projects\?project=police"/);
@@ -599,4 +597,17 @@ test("kill switch and cross-site browser requests stop before external calls", a
   crossSite.headers.set("sec-fetch-site", "cross-site");
   assert.equal((await POST(crossSite)).status, 403);
   assert.equal(fetchMock.mock.callCount(), 0);
+});
+
+test("chat links to old section pages point at home-page sections", () => {
+  const html = renderToStaticMarkup(
+    createElement(
+      ChatMarkdown,
+      null,
+      "Reach out via the [Contact](/contact) page, see /skills, or browse [projects](/projects).",
+    ),
+  );
+  assert.match(html, /href="\/#contact"[^>]*>Contact<\/a>/);
+  assert.match(html, /href="\/#skills"[^>]*>Skills<\/a>/);
+  assert.match(html, /href="\/#projects"[^>]*>Projects<\/a>/);
 });
